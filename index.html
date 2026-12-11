@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vault</title>
+<meta name="theme-color" content="#1F5A96">
+<meta name="apple-mobile-web-app-title" content="Vault">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+html, body { margin: 0px; padding: 0px; background: rgb(203, 191, 174); font-family: Arial, sans-serif; color: rgb(12, 90, 142); }
+html, body { touch-action: manipulation; }
+body.lite-white, html:has(body.lite-white) { background: rgb(255, 255, 255) !important; }
+body.lite-white { --ink: #0C447C; --paper: #fff; --paper-raised: #EAF3FB; --line: #C5D9EC; --muted: #44627F; --muted2: #44627F; --muted3: #44627F; --barn: #A32D2D; --pasture: #2E8B3D; --tag: #2E88C4; }
+body.lite-white :where(#app .view input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), #app .view select, #app .view textarea) { background: rgb(255, 255, 255) !important; border: 1.5px solid rgb(46, 136, 196) !important; border-radius: 0px !important; color: rgb(12, 68, 124) !important; box-shadow: none !important; }
+body.lite-white :where(#app .view input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), #app .view select) { min-height: 44px; }
+body.lite-white :where(#app .view .field label) { color: rgb(68, 98, 127) !important; }
+body.lite-white :where(#app .view .btn) { border-radius: 0px !important; box-shadow: none !important; }
+body.lite-white :where(#app .view .btn:not(.btn-pasture):not(.btn-barn):not(.btn-danger):not(.btn-profile-tool)) { background: rgb(226, 230, 234) !important; color: rgb(12, 68, 124) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; }
+body.lite-white :where(#app .view .btn-pasture, #app .view .btn-barn, #app .view .btn-profile-tool) { background: rgb(46, 139, 61) !important; color: rgb(255, 255, 255) !important; border: 0px !important; }
+body.lite-white :where(#app .view .btn-danger) { background: rgb(163, 45, 45) !important; color: rgb(255, 255, 255) !important; border: 0px !important; }
+body.lite-white :where(#app .view .section-label) { background: transparent !important; color: rgb(2, 116, 186) !important; font-size: 16px !important; font-weight: 500 !important; letter-spacing: 0.02em !important; text-transform: none !important; border-width: 0px 0px 2px !important; border-style: none none solid !important; border-color: currentcolor currentcolor rgb(2, 116, 186) !important; border-image: none !important; padding: 2px 0px 3px !important; }
+body.lite-white :where(#app .view .modal-title) { color: rgb(2, 116, 186) !important; font-size: 20px !important; font-weight: 500 !important; }
+body.lite-white :where(#app .view .record, #app .view .cow-card, #app .view .banner-note) { background: rgb(226, 230, 234) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; box-shadow: none !important; }
+body.lite-white :where(#app .view .banner) { border-radius: 0px !important; }
+body.lite-white :where(#app .view .status-badge) { border-radius: 0px !important; }
+body.lite-white #app [style*="color:#6b6350" i], body.lite-white #app [style*="color:#8a8163" i], body.lite-white #app [style*="color:#a08f6b" i] { color: rgb(68, 98, 127) !important; }
+body.lite-white #app [style*="color:#2B2620" i] { color: rgb(12, 68, 124) !important; }
+body.lite-white #app [style*="color:#6F2E24" i] { color: rgb(163, 45, 45) !important; }
+body.lite-white #app [style*="background:#F7F2E6" i], body.lite-white #app [style*="background:#EFE8D8" i] { background: rgb(234, 243, 251) !important; }
+body.lite-white #app [style*="solid #2B2620" i] { border-color: rgb(46, 136, 196) !important; }
+body.lite-white #app [style*="solid #c9bfa4" i] { border-color: rgb(197, 217, 236) !important; }
+body.lite-white .modal-backdrop, body.lite-wide .modal-backdrop.lite-left { --ink: #0C447C; --paper: #fff; --paper-raised: #EAF3FB; --line: #C5D9EC; --muted: #44627F; --muted2: #44627F; --muted3: #44627F; --barn: #A32D2D; --pasture: #2E8B3D; background: rgba(12, 68, 124, 0.35); }
+body.lite-white :where(.modal-backdrop .modal) { color: rgb(12, 68, 124); background: rgb(255, 255, 255) !important; border-top: 4px solid rgb(2, 116, 186) !important; border-radius: 0px !important; }
+body.lite-white :where(.modal-backdrop .modal .modal-title) { background: transparent !important; color: rgb(2, 116, 186) !important; font-size: 18px !important; font-weight: 500 !important; padding: 2px 0px 3px !important; margin: 0px 0px 14px !important; border-width: 0px 0px 2px !important; border-style: none none solid !important; border-color: currentcolor currentcolor rgb(2, 116, 186) !important; border-image: none !important; }
+body.lite-white :where(.modal-backdrop .modal .modal-title *) { color: rgb(2, 116, 186) !important; }
+body.lite-white :where(.modal-backdrop .modal .field label) { color: rgb(68, 98, 127) !important; }
+body.lite-white :where(.modal-backdrop .modal input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), .modal-backdrop .modal select, .modal-backdrop .modal textarea) { background: rgb(255, 255, 255) !important; border: 1.5px solid rgb(46, 136, 196) !important; border-radius: 0px !important; color: rgb(12, 68, 124) !important; box-shadow: none !important; }
+body.lite-white :where(.modal-backdrop .modal input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), .modal-backdrop .modal select) { min-height: 44px; }
+body.lite-white :where(.modal-backdrop .modal .btn) { border-radius: 0px !important; box-shadow: none !important; }
+body.lite-white :where(.modal-backdrop .modal .btn:not(.btn-pasture):not(.btn-barn):not(.btn-danger):not(.btn-profile-tool)) { background: rgb(226, 230, 234) !important; color: rgb(12, 68, 124) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; }
+body.lite-white :where(.modal-backdrop .modal .btn-pasture, .modal-backdrop .modal .btn-barn, .modal-backdrop .modal .btn-profile-tool) { background: rgb(46, 139, 61) !important; color: rgb(255, 255, 255) !important; border: 0px !important; }
+body.lite-white :where(.modal-backdrop .modal .btn-danger) { background: rgb(163, 45, 45) !important; color: rgb(255, 255, 255) !important; border: 0px !important; }
+body.lite-white :where(.modal-backdrop .modal .banner) { border-radius: 0px !important; }
+body.lite-white .modal-backdrop .modal [style*="color:#6b6350" i], body.lite-white .modal-backdrop .modal [style*="color:#8a8163" i], body.lite-white .modal-backdrop .modal [style*="color:#a08f6b" i] { color: rgb(68, 98, 127) !important; }
+body.lite-white .modal-backdrop .modal [style*="color:#2B2620" i] { color: rgb(12, 68, 124) !important; }
+body.lite-white .modal-backdrop .modal [style*="color:#6F2E24" i] { color: rgb(163, 45, 45) !important; }
+body.lite-white .modal-backdrop .modal [style*="background:#F7F2E6" i], body.lite-white .modal-backdrop .modal [style*="background:#EFE8D8" i] { background: rgb(234, 243, 251) !important; }
+body.lite-white .modal-backdrop .modal [style*="solid #2B2620" i] { border-color: rgb(46, 136, 196) !important; }
+body.lite-white .modal-backdrop .modal [style*="solid #c9bfa4" i] { border-color: rgb(197, 217, 236) !important; }
+body.lite-white { --ink: #0C447C; --paper: #fff; --paper-raised: #EAF3FB; --line: #C5D9EC; --muted: #44627F; --muted2: #44627F; --muted3: #44627F; --barn: #A32D2D; --pasture: #2E8B3D; }
+body.lite-white .banner-note, body.lite-white .banner-note * { color: rgb(12, 68, 124) !important; }
+body.lite-white .ci-e { color: rgb(68, 98, 127) !important; }
+body.lite-white .card-reg.none { color: rgb(68, 98, 127) !important; }
+body.lite-white #liteFabEquip { color: rgb(255, 255, 255) !important; }
+body.lite-white #app [style*="color:#6b6350" i], body.lite-white #app [style*="color:#8a8163" i], body.lite-white #app [style*="color:#a08f6b" i] { color: rgb(68, 98, 127) !important; }
+body.lite-white #app [style*="color:#2B2620" i] { color: rgb(12, 68, 124) !important; }
+body.lite-white #app [style*="color:#6F2E24" i] { color: rgb(163, 45, 45) !important; }
+body.lite-white #app [style*="background:#F7F2E6" i], body.lite-white #app [style*="background:#EFE8D8" i] { background: rgb(234, 243, 251) !important; }
+body.lite-white #app [style*="solid #2B2620" i] { border-color: rgb(46, 136, 196) !important; }
+body.lite-white #app [style*="solid #c9bfa4" i] { border-color: rgb(197, 217, 236) !important; }
+body.lite-white #app .view[id^="manage"] .cow-card, body.lite-white #app .view[id^="manage"] .cow-card *, body.lite-white #app .view[id^="manage"] .cow-num { color: rgb(12, 68, 124) !important; }
+body.lite-white #app .view[id^="manage"] .cow-card .cow-meta, body.lite-white #app .view[id^="manage"] .cow-meta { color: rgb(68, 98, 127) !important; }
+body.lite-white #app .view[id^="manage"] .cow-card .btn-icon, body.lite-white #app .view[id^="manage"] .cow-card button { color: rgb(2, 116, 186) !important; }
+body.lite-white #app .view[id^="manage"] .modal-title, body.lite-white #app #recentlyDeletedView .modal-title { color: rgb(2, 116, 186) !important; font-weight: 500 !important; border-bottom: 2px solid rgb(2, 116, 186) !important; padding: 0px 0px 4px !important; margin: 0px 0px 10px !important; }
+body.lite-white #app #recentlyDeletedView table { border-collapse: collapse !important; width: 100%; }
+body.lite-white #app #recentlyDeletedView thead th { background: rgb(2, 116, 186) !important; color: rgb(255, 255, 255) !important; font-weight: 500 !important; border: 0px !important; }
+body.lite-white #app #recentlyDeletedView tbody tr:nth-child(2n+1) { background: rgb(255, 255, 255) !important; }
+body.lite-white #app #recentlyDeletedView tbody tr:nth-child(2n) { background: rgb(226, 230, 234) !important; }
+body.lite-white #app #recentlyDeletedView tbody td { color: rgb(12, 68, 124) !important; background: transparent !important; border: 0px !important; }
+body.lite-white .cow-meta { color: rgb(68, 98, 127) !important; }
+body.lite-white #app #loanCalculatorView td, body.lite-white #app #loanCalculatorView th, body.lite-white #app #loanCalculatorView .card, body.lite-white #app #loanCalculatorView .table-scroll, body.lite-white #app #loanCalculatorView .toggle-btn { border-color: rgb(197, 217, 236) !important; }
+body.lite-white #app .view[id^="manage"] .cow-num { font-size: 22px !important; font-weight: 500 !important; text-shadow: none !important; }
+body.lite-white #app .view[id^="manage"] .cow-card * { text-shadow: none !important; }
+body.lite-white #app .view[id^="manage"] .cow-meta { font-size: 15px !important; }
+body.lite-white #app .view[id^="manage"] .banner-note { font-size: 15px !important; line-height: 1.45 !important; }
+body.lite-white #app .view[id^="manage"] .modal-title, body.lite-white #app #recentlyDeletedView .modal-title { font-size: 24px !important; }
+body.lite-white #app .view[id^="manage"] .section-label { font-size: 19px !important; }
+body.lite-white #app .view[id^="manage"] .field label { font-size: 14px !important; }
+body.lite-white #app .view[id^="manage"] .btn, body.lite-white #app .view[id^="manage"] .btn * { font-size: 16px !important; }
+body.lite-white #app .view[id^="manage"] input, body.lite-white #app .view[id^="manage"] select, body.lite-white #app .view[id^="manage"] textarea { font-size: 17px !important; }
+body.lite-white #app .view[id^="manage"] .cow-card button { font-size: 26px !important; }
+body.lite-white #app #recentlyDeletedView .banner-note { font-size: 15px !important; }
+body.lite-white #app #recentlyDeletedView table { font-size: 15px !important; }
+.card-ownbar { display: none; }
+body.lite-white .cow-card-v2 { border: 2px solid rgb(2, 116, 186) !important; border-radius: 0px !important; box-shadow: none !important; margin-bottom: 14px !important; }
+body.lite-white .cow-card-v2 .card-head { position: relative; background: rgb(226, 230, 234) !important; border-top: 4px solid rgb(2, 116, 186) !important; border-bottom: 6px solid rgb(2, 116, 186) !important; }
+body.lite-white .cow-card-v2 .card-tagbox { min-width: 0px; padding: 0px; background: transparent !important; color: var(--oc,#0274BA) !important; text-shadow: none !important; border-radius: 0px !important; font-size: 26px !important; font-weight: 500 !important; width: auto !important; justify-content: flex-start !important; }
+body.lite-white .cow-card-v2 .card-tagbox.long { font-size: 18px !important; }
+body.lite-white .cow-card-v2 .card-head .card-reg, body.lite-white .cow-card-v2 .card-head .card-reg.has, body.lite-white .cow-card-v2 .card-head .card-reg.none { padding: 0px 6px; background: transparent !important; color: var(--oc,#0274BA) !important; border-radius: 0px !important; box-shadow: none !important; font-weight: 500 !important; font-size: 26px !important; }
+body.lite-white .cow-card-v2 .card-head .card-reg.long { font-size: 18px !important; }
+body.lite-white .cow-card-v2 .card-head > div:first-child { flex-wrap: wrap; row-gap: 2px !important; }
+body.lite-white .cow-card-v2 .card-tagbox, body.lite-white .cow-card-v2 .card-head .card-reg { flex-shrink: 0 !important; }
+body.lite-white .cow-card-v2 .status-badge { border-radius: 0px !important; }
+body.lite-white .cow-card-v2 .card-head.own-white .card-tagbox { background: transparent !important; text-shadow: none !important; }
+body.lite-white .cow-card-v2 .card-head.own-white .card-tagbox span, body.lite-white .cow-card-v2 .card-head.own-white .card-reg { background: rgb(12, 68, 124) !important; text-shadow: none !important; padding: 0px 8px !important; }
+body.lite-white .cow-card-v2 .card-head > div:first-child { flex-wrap: nowrap !important; }
+body.lite-white .cow-card-v2 .card-head.rs22 .card-tagbox, body.lite-white .cow-card-v2 .card-head.rs22 .card-reg { font-size: 22px !important; }
+body.lite-white .cow-card-v2 .card-head.rs18 .card-tagbox, body.lite-white .cow-card-v2 .card-head.rs18 .card-reg { font-size: 18px !important; }
+body.lite-white .cow-card-v2 .card-head.rs16 .card-tagbox, body.lite-white .cow-card-v2 .card-head.rs16 .card-reg { font-size: 16px !important; }
+body.lite-white .cow-card-v2 .card-head .card-tagbox { box-sizing: border-box; text-align: center; width: 112px !important; justify-content: center !important; padding: 0px !important; }
+body.lite-white .cow-card-v2 .card-head .card-tap { width: 58px; flex: 0 0 auto; text-align: right; line-height: 1.15; white-space: normal !important; }
+body.lite-white .cow-card-v2 .card-head .card-tap { font-size: 14px !important; font-weight: 400 !important; color: rgb(2, 116, 186) !important; }
+body.lite-white .cow-card-v2 .card-body { background: rgb(255, 255, 255) !important; }
+body.lite-white .cow-card-v2 .flag-row { background: rgb(226, 230, 234) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; color: rgb(12, 68, 124) !important; height: 46px !important; font-size: 14px !important; font-weight: 700 !important; }
+body.lite-white .cow-card-v2 .flag-row .rc-check { border-radius: 0px !important; }
+body.lite-white .cow-card-v2 .flag-row:has(.rc-check:checked) { background: rgb(46, 139, 61) !important; border-top-color: rgb(46, 139, 61) !important; color: rgb(255, 255, 255) !important; }
+body.lite-white .cow-card-v2 .card-info .ci-row { border-radius: 0px !important; background: rgb(255, 255, 255) !important; }
+body.lite-white .cow-card-v2 .card-info .ci-row:nth-child(2n+1) { background: rgb(226, 230, 234) !important; }
+body.lite-white .cow-card-v2 .card-info .ci-t { color: rgb(68, 98, 127) !important; font-weight: 500 !important; }
+body.lite-white .cow-card-v2 .card-btns { background: rgb(255, 255, 255) !important; padding: 0px 12px 12px !important; }
+body.lite-white .cow-card-v2 .profile-quick-add-btn { min-width: 0px; overflow: hidden; background: rgb(226, 230, 234) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; padding: 12px 0px !important; }
+body.lite-white .cow-card-v2 .profile-quick-add-btn span { letter-spacing: 0px; font-size: 12px !important; font-weight: 700 !important; color: rgb(12, 68, 124) !important; }
+body.lite-white .cow-card-v2 .profile-quick-add-btn[data-type="calf"] { border-top-color: rgb(46, 139, 61) !important; }
+body.lite-white #liteHeader { padding: 40px 0px 0px !important; max-width: none !important; }
+body.lite-white #liteHeader > div { background: rgb(2, 116, 186) !important; border: 0px !important; border-radius: 0px !important; box-shadow: none !important; padding: 14px 18px !important; }
+body.lite-white #liteHeader p { color: rgb(255, 255, 255) !important; }
+body.lite-white #profileListHomeBtn, body.lite-white #profilePrintListBtn { min-height: 44px; box-shadow: none !important; border-radius: 0px !important; }
+body.lite-white #profileListHomeBtn { background: rgb(226, 230, 234) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; color: rgb(12, 68, 124) !important; }
+body.lite-white #profilePrintListBtn { background: rgb(255, 255, 255) !important; border: 1.5px solid rgb(184, 190, 196) !important; border-radius: 6px !important; color: rgb(2, 116, 186) !important; }
+body.lite-white #profileSearchBox, body.lite-white #profileSortBy, body.lite-white #profileLocationGroupFilter { height: 44px; width: 100%; min-width: 0px; box-sizing: border-box; background-color: rgb(226, 230, 234) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; box-shadow: none !important; padding: 0px 12px !important; color: rgb(12, 68, 124) !important; }
+body.lite-white #profileSearchBox { padding-right: 40px !important; }
+body.lite-white #profileBackBtn, body.lite-wide #profileBackBtn { background: rgb(226, 230, 234) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(46, 139, 61) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; box-shadow: none !important; color: rgb(12, 68, 124) !important; font-size: 17px !important; font-weight: 400 !important; }
+body.lite-white #profileSearchBox::placeholder { color: rgb(68, 98, 127); }
+body.lite-white #profileView #profileHomeBtn, body.lite-wide #profileView #profileHomeBtn { background: rgb(226, 230, 234) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; box-shadow: none !important; color: rgb(12, 68, 124) !important; font-size: 17px !important; font-weight: 400 !important; text-transform: none !important; letter-spacing: 0px !important; }
+body.lite-white #profileView #profileBanner, body.lite-wide #profileView #profileBanner { background: rgb(226, 230, 234) !important; border-top: 4px solid rgb(2, 116, 186) !important; border-radius: 0px !important; box-shadow: none !important; padding: 12px 14px !important; }
+body.lite-white #profileView #profileNumTag, body.lite-wide #profileView #profileNumTag { background: transparent !important; padding: 0px !important; border-radius: 0px !important; }
+body.lite-white #profileView #profileNum, body.lite-wide #profileView #profileNum { color: rgb(2, 116, 186) !important; font-size: 30px !important; font-weight: 400 !important; }
+body.lite-white #profileView #profileStatusBadge, body.lite-wide #profileView #profileStatusBadge { border-radius: 0px !important; font-size: 15px !important; font-weight: 400 !important; letter-spacing: 0px !important; text-transform: none !important; padding: 6px 14px !important; }
+body.lite-white #profileView #profileInfoRows, body.lite-wide #profileView #profileInfoRows { border: 1px solid rgb(2, 116, 186) !important; margin-top: 10px !important; }
+body.lite-white #profileView #profileInfoRows .profile-info-row, body.lite-wide #profileView #profileInfoRows .profile-info-row { background: rgb(255, 255, 255); padding: 9px 10px !important; border-bottom: 0px !important; }
+body.lite-white #profileView #profileInfoRows .profile-info-row:nth-child(2n), body.lite-wide #profileView #profileInfoRows .profile-info-row:nth-child(2n) { background: rgb(226, 230, 234); }
+body.lite-white #profileView #profileInfoRows .profile-info-row > div:nth-child(1), body.lite-wide #profileView #profileInfoRows .profile-info-row > div:nth-child(1) { color: rgb(12, 68, 124) !important; font-size: 17px !important; font-weight: 400 !important; letter-spacing: 0px !important; text-transform: none !important; }
+body.lite-white #profileView #profileInfoRows .profile-info-row > div:nth-child(2), body.lite-wide #profileView #profileInfoRows .profile-info-row > div:nth-child(2) { color: rgb(26, 42, 58) !important; font-size: 17px !important; font-weight: 400 !important; }
+body.lite-white #profileView #profileInfoRows .profile-chev, body.lite-wide #profileView #profileInfoRows .profile-chev { color: rgb(2, 116, 186) !important; }
+body.lite-white #profileView #profileTiles > div > div:first-child, body.lite-wide #profileView #profileTiles > div > div:first-child { background: rgb(226, 230, 234) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; }
+body.lite-white #profileView #profileTiles > div:has(button[data-type="calf"]) > div:first-child, body.lite-wide #profileView #profileTiles > div:has(button[data-type="calf"]) > div:first-child { border-top-color: rgb(46, 139, 61) !important; }
+body.lite-white #profileView #profileTiles > div > div:first-child > div:nth-child(1), body.lite-wide #profileView #profileTiles > div > div:first-child > div:nth-child(1) { color: rgb(12, 68, 124) !important; font-size: 17px !important; font-weight: 400 !important; letter-spacing: 0px !important; text-transform: none !important; }
+body.lite-white #profileView #profileTiles > div > div:first-child > div:nth-child(2), body.lite-wide #profileView #profileTiles > div > div:first-child > div:nth-child(2) { color: rgb(26, 42, 58) !important; font-size: 17px !important; font-weight: 400 !important; }
+body.lite-white #profileView #profileTiles > div > div:first-child > div:nth-child(3), body.lite-wide #profileView #profileTiles > div > div:first-child > div:nth-child(3) { color: rgb(90, 102, 114) !important; font-size: 14px !important; }
+body.lite-white #profileView #profileTiles .profile-tile-btn, body.lite-wide #profileView #profileTiles .profile-tile-btn { align-self: stretch; }
+body.lite-white #profileView #profileTiles .profile-tile-btn button, body.lite-wide #profileView #profileTiles .profile-tile-btn button { background: rgb(46, 139, 61) !important; color: rgb(255, 255, 255) !important; border: 0px !important; border-radius: 0px !important; box-shadow: none !important; height: 100% !important; font-size: 17px !important; font-weight: 400 !important; text-transform: none !important; letter-spacing: 0px !important; }
+body.lite-white #profileSearchWrap { position: relative; flex: 1 1 0%; min-width: 0px; }
+body.lite-white #profileSearchClear { position: absolute; right: 4px; top: 4px; bottom: 0px; width: 36px; border: 0px; background: transparent; color: rgb(2, 116, 186); font-size: 22px; cursor: pointer; display: none; }
+body.lite-white #profileLotFilterRow { gap: 6px; }
+body.lite-white #profileLotFilterRow > * { flex: 1 1 0%; min-width: 0px; }
+body.lite-white #fieldCountView .modal-title, body.lite-white #fieldCountView .fc-help { display: none !important; }
+body.lite-white #fieldCountView #fieldCountHomeBtn { min-height: 44px; background: rgb(226, 230, 234) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; box-shadow: none !important; color: rgb(12, 68, 124) !important; }
+body.lite-white #fieldCountView .fc-tallybox { background: rgb(226, 230, 234) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; padding: 10px 12px !important; }
+body.lite-white #fieldCountView #fieldCountTally { font-size: 15px !important; color: rgb(68, 68, 68) !important; }
+body.lite-white #fieldCountView .fc-big { font-size: 30px; font-weight: 700; color: rgb(2, 116, 186); line-height: 1; }
+body.lite-white #fieldCountView #fieldCountClearBtn { background: rgb(226, 230, 234) !important; color: rgb(163, 45, 45) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(163, 45, 45) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; box-shadow: none !important; }
+body.lite-white #fieldCountView select { font-weight: 700; height: 48px; background-color: rgb(226, 230, 234) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; box-shadow: none !important; color: rgb(12, 68, 124) !important; min-height: 48px !important; padding: 0px 8px !important; }
+body.lite-white #fieldCountView .fc-tog { min-height: 48px; display: flex; align-items: center; justify-content: center; min-width: 0px; background: rgb(226, 230, 234) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(46, 139, 61) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; box-shadow: none !important; color: rgb(31, 94, 41) !important; padding: 10px 4px !important; }
+body.lite-white #fieldCountView .fc-tog input { position: absolute; opacity: 0; pointer-events: none; width: 1px !important; height: 1px !important; }
+body.lite-white #fieldCountView label.fc-tog span { text-align: center; color: rgb(31, 94, 41) !important; font-size: 12px !important; letter-spacing: 0px !important; text-transform: none !important; white-space: normal !important; }
+body.lite-white #fieldCountView #fieldCountHideBtn { font-weight: 700; font-size: 12px !important; letter-spacing: 0px !important; text-transform: none !important; }
+body.lite-white #fieldCountView .fc-tog.on { background: rgb(46, 139, 61) !important; color: rgb(255, 255, 255) !important; }
+body.lite-white #fieldCountView label.fc-tog.on span { color: rgb(255, 255, 255) !important; }
+body.lite-white #fieldCountView #fieldCountAddCowBtn { min-height: 44px; flex: 1 1 0%; background: rgb(46, 139, 61) !important; border: 0px !important; border-radius: 0px !important; box-shadow: none !important; color: rgb(255, 255, 255) !important; }
+body.lite-white #fieldCountView #fieldCountPrintBtn { min-height: 44px; background: rgb(226, 230, 234) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(46, 139, 61) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; box-shadow: none !important; color: rgb(31, 94, 41) !important; }
+body.lite-white #fieldCountView #fieldCountList { gap: 6px !important; }
+body.lite-white #fieldCountView .fc-head { background: rgb(2, 116, 186) !important; border: 0px !important; border-radius: 0px !important; margin: 0px !important; color: rgb(255, 255, 255) !important; }
+body.lite-white #fieldCountView .fc-head span { color: rgb(255, 255, 255) !important; }
+body.lite-white #fieldCountView .fc-row { background: rgb(255, 255, 255) !important; border: 2px solid rgb(154, 165, 175) !important; border-radius: 0px !important; padding: 10px 12px !important; gap: 12px !important; }
+body.lite-white #fieldCountView .fc-row.fc-checked { background: rgb(234, 243, 222) !important; border-color: rgb(46, 139, 61) !important; }
+body.lite-white #fieldCountView .fc-addrow:has(.hidden) { display: none !important; }
+body.lite-white #fieldCountView #fieldCountPrintBtn { margin-bottom: 10px !important; }
+body.lite-white #fieldCountView .fc-row input { display: none !important; }
+body.lite-white #fieldCountView .fc-num { font-size: 24px !important; font-weight: 400 !important; color: rgb(51, 51, 51) !important; }
+body.lite-white #fieldCountView .fc-row.fc-checked .fc-num { color: rgb(39, 80, 10) !important; }
+body.lite-white #fieldCountView .fc-note { flex: 1 1 0%; color: rgb(85, 85, 85) !important; }
+body.lite-white #fieldCountView .fc-row.fc-checked .fc-note { color: rgb(44, 106, 52) !important; }
+body.lite-white #fieldCountView .fc-box { order: -1; width: 32px; height: 32px; box-sizing: border-box; border: 3px solid rgb(2, 116, 186); background: rgb(255, 255, 255); color: rgb(255, 255, 255); text-align: center; line-height: 26px; font-size: 22px; flex: 0 0 auto; }
+body.lite-white #fieldCountView .fc-row.fc-checked .fc-box { background: rgb(46, 139, 61); border-color: rgb(46, 139, 61); line-height: 26px; }
+body.lite-white #calvedSinceDateInput { font-weight: 700; box-sizing: border-box; width: 100%; background-color: rgb(226, 230, 234) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; box-shadow: none !important; color: rgb(12, 68, 124) !important; height: 48px !important; min-height: 48px !important; padding: 0px 10px !important; }
+body.lite-white #calvedSinceDateInput { display: block; appearance: none; font-size: 22px !important; text-align: center !important; text-align-last: center !important; }
+body.lite-white #calvedSinceDateInput::-webkit-date-and-time-value { text-align: center; }
+body.lite-white #calvedSinceDateInput::-webkit-datetime-edit { display: inline-block; padding: 0px; }
+body.lite-white #calvedSinceUpdateBtn { height: 48px; background: rgb(46, 139, 61) !important; border: 0px !important; border-radius: 0px !important; box-shadow: none !important; color: rgb(255, 255, 255) !important; padding: 0px 18px !important; }
+body.lite-white .modal.rp-menu, body.lite-wide .modal-backdrop.lite-left .modal.rp-menu { background: rgb(255, 255, 255) !important; border-top: 0px !important; border-radius: 0px !important; }
+body.lite-white .modal.rp-menu .modal-title, body.lite-wide .modal-backdrop.lite-left .modal.rp-menu .modal-title { margin: 0px 0px 14px !important; padding: 2px 0px 3px !important; background: transparent !important; color: rgb(2, 116, 186) !important; font-size: 18px !important; font-weight: 500 !important; border-width: 0px 0px 2px !important; border-style: none none solid !important; border-color: currentcolor currentcolor rgb(2, 116, 186) !important; border-image: none !important; }
+body.lite-white .modal.rp-menu .modal-title span, body.lite-white .modal.rp-menu .modal-top-close-btn, body.lite-wide .modal-backdrop.lite-left .modal.rp-menu .modal-title span, body.lite-wide .modal-backdrop.lite-left .modal.rp-menu .modal-top-close-btn { color: rgb(2, 116, 186) !important; }
+body.lite-white .modal.rp-menu #rpAsk, body.lite-white .modal.rp-menu #rpSaved, body.lite-wide .modal-backdrop.lite-left .modal.rp-menu #rpAsk, body.lite-wide .modal-backdrop.lite-left .modal.rp-menu #rpSaved { background: rgb(226, 230, 234) !important; color: rgb(12, 68, 124) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; box-shadow: none !important; }
+body.lite-white .modal.rp-menu #rpAsk div:first-child, body.lite-white .modal.rp-menu #rpSaved div:first-child, body.lite-wide .modal-backdrop.lite-left .modal.rp-menu #rpAsk div:first-child, body.lite-wide .modal-backdrop.lite-left .modal.rp-menu #rpSaved div:first-child { color: rgb(12, 68, 124) !important; }
+body.lite-white .modal.rp-menu #rpAsk div + div, body.lite-white .modal.rp-menu #rpSaved div + div, body.lite-wide .modal-backdrop.lite-left .modal.rp-menu #rpAsk div + div, body.lite-wide .modal-backdrop.lite-left .modal.rp-menu #rpSaved div + div { color: rgb(85, 85, 85) !important; }
+body.lite-white .modal.rp-menu #rpStarred > div:nth-child(2), body.lite-wide .modal-backdrop.lite-left .modal.rp-menu #rpStarred > div:nth-child(2) { border: 1px solid rgb(207, 214, 220) !important; border-radius: 0px !important; }
+body.lite-white .modal.rp-menu #rpClose, body.lite-white .modal.rp-menu #srClose, body.lite-wide .modal-backdrop.lite-left .modal.rp-menu #rpClose, body.lite-wide .modal-backdrop.lite-left .modal.rp-menu #srClose { background: rgb(2, 116, 186) !important; color: rgb(255, 255, 255) !important; border: 0px !important; border-radius: 0px !important; box-shadow: none !important; }
+body.lite-white .modal.rp-menu #srNewFolder, body.lite-white .modal.rp-menu #srManage, body.lite-wide .modal-backdrop.lite-left .modal.rp-menu #srNewFolder, body.lite-wide .modal-backdrop.lite-left .modal.rp-menu #srManage { background: rgb(46, 139, 61) !important; color: rgb(255, 255, 255) !important; border: 0px !important; border-radius: 0px !important; box-shadow: none !important; }
+body.lite-white .modal.rp-menu .section-label, body.lite-wide .modal-backdrop.lite-left .modal.rp-menu .section-label { background: rgb(2, 116, 186) !important; color: rgb(255, 255, 255) !important; padding: 7px 10px !important; font-size: 12px !important; margin: 0px 0px 8px !important; border: 0px !important; }
+body.lite-white .modal.rp-menu #srContent > div:has(> div > [data-act="toggle"]), body.lite-wide .modal-backdrop.lite-left .modal.rp-menu #srContent > div:has(> div > [data-act="toggle"]) { border: 1px solid rgb(207, 214, 220) !important; border-radius: 0px !important; }
+body.lite-white .modal.rp-menu #srContent div:has(> [data-act="toggle"]), body.lite-wide .modal-backdrop.lite-left .modal.rp-menu #srContent div:has(> [data-act="toggle"]) { background: rgb(226, 230, 234) !important; border-top: 4px solid rgb(2, 116, 186) !important; }
+body.lite-white .modal.rp-menu #srContent .empty, body.lite-wide .modal-backdrop.lite-left .modal.rp-menu #srContent .empty { color: rgb(85, 85, 85); }
+body.lite-white #utilitiesView .btn, body.lite-wide #liteLeft #utilitiesView .btn { font-weight: 700; background: rgb(226, 230, 234) !important; color: rgb(12, 68, 124) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; box-shadow: none !important; }
+body.lite-white #utilitiesView #utilitiesHomeBtn, body.lite-wide #liteLeft #utilitiesView #utilitiesHomeBtn { justify-content: center; }
+body.lite-white #utilitiesView .section-label, body.lite-wide #liteLeft #utilitiesView .section-label { background: transparent !important; color: rgb(2, 116, 186) !important; padding: 2px 0px 3px !important; font-size: 16px !important; font-weight: 500 !important; letter-spacing: 0.02em !important; margin: 0px 0px 8px !important; border-width: 0px 0px 2px !important; border-style: none none solid !important; border-color: currentcolor currentcolor rgb(2, 116, 186) !important; border-image: none !important; }
+body.lite-white #todaysActivityTimeframe { font-weight: 700; box-sizing: border-box; width: 100%; text-align: center; text-align-last: center; appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9'><path d='M1 1l6 6 6-6' fill='none' stroke='%230C447C' stroke-width='2'/></svg>"); background-repeat: no-repeat; background-position: right 12px center; background-color: rgb(226, 230, 234) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; box-shadow: none !important; color: rgb(12, 68, 124) !important; font-size: 22px !important; height: 48px !important; min-height: 48px !important; padding: 0px 36px 0px 10px !important; }
+body.lite-white #herdTallyView .modal-title { display: none !important; }
+body.lite-white #herdTallyView .btn { font-weight: 700; background: rgb(226, 230, 234) !important; color: rgb(12, 68, 124) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; box-shadow: none !important; }
+body.lite-white #herdTallyView #herdTallyPrintBtn, body.lite-white #herdTallyView #herdTallyTextBtn { border-top-color: rgb(46, 139, 61) !important; color: rgb(31, 94, 41) !important; }
+body.lite-white #herdTallyView #addHerdTallyLocationBtn { background: rgb(46, 139, 61) !important; color: rgb(255, 255, 255) !important; border: 0px !important; }
+body.lite-white #herdTallyView .farm-tally-card { overflow: hidden; background: rgb(226, 230, 234) !important; border: 0px !important; border-radius: 0px !important; box-shadow: none !important; padding: 0px !important; margin-bottom: 10px !important; }
+body.lite-white #herdTallyView .farm-tally-name { background: rgb(2, 116, 186) !important; color: rgb(255, 255, 255) !important; padding: 9px 44px 9px 10px !important; font-size: 16px !important; margin: 0px !important; border: 0px !important; }
+body.lite-white #herdTallyView .herd-tally-remove-btn { color: rgb(255, 255, 255) !important; top: 4px !important; right: 6px !important; }
+body.lite-white #herdTallyView .farm-tally-numbers { border: 0px !important; margin: 0px !important; padding: 12px 0px !important; background: transparent !important; }
+body.lite-white #herdTallyView .farm-tally-num { color: rgb(2, 116, 186) !important; }
+body.lite-white #herdTallyView .farm-tally-label { color: rgb(85, 85, 85) !important; }
+body.lite-white #farmOperationsView .btn, body.lite-wide #liteLeft #farmOperationsView .btn { font-weight: 700; background: rgb(226, 230, 234) !important; color: rgb(12, 68, 124) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; box-shadow: none !important; }
+body.lite-white #farmOperationsView #farmHomeBtn, body.lite-wide #liteLeft #farmOperationsView #farmHomeBtn { justify-content: center; }
+body.lite-white #farmOperationsView .section-label, body.lite-wide #liteLeft #farmOperationsView .section-label { background: transparent !important; color: rgb(2, 116, 186) !important; padding: 2px 0px 3px !important; font-size: 16px !important; font-weight: 500 !important; letter-spacing: 0.02em !important; margin: 0px 0px 8px !important; border-width: 0px 0px 2px !important; border-style: none none solid !important; border-color: currentcolor currentcolor rgb(2, 116, 186) !important; border-image: none !important; }
+body.lite-white .modal.bk-look, body.lite-wide .modal-backdrop.lite-left .modal.bk-look { background: rgb(255, 255, 255) !important; border-top: 0px !important; border-radius: 0px !important; }
+body.lite-white .modal.bk-look .modal-title, body.lite-wide .modal-backdrop.lite-left .modal.bk-look .modal-title { margin: 0px 0px 14px !important; padding: 2px 0px 3px !important; background: transparent !important; color: rgb(2, 116, 186) !important; font-size: 18px !important; font-weight: 500 !important; border-width: 0px 0px 2px !important; border-style: none none solid !important; border-color: currentcolor currentcolor rgb(2, 116, 186) !important; border-image: none !important; }
+body.lite-white .modal.bk-look .btn-nav-tool, body.lite-white .modal.bk-look #cancelBcp, body.lite-white .modal.bk-look #bcpSearch, body.lite-white .modal.bk-look #bcpFilter, body.lite-white .modal.bk-look #bcpNums, body.lite-wide .modal-backdrop.lite-left .modal.bk-look .btn-nav-tool, body.lite-wide .modal-backdrop.lite-left .modal.bk-look #cancelBcp, body.lite-wide .modal-backdrop.lite-left .modal.bk-look #bcpSearch, body.lite-wide .modal-backdrop.lite-left .modal.bk-look #bcpFilter, body.lite-wide .modal-backdrop.lite-left .modal.bk-look #bcpNums { font-weight: 700; background-color: rgb(226, 230, 234) !important; color: rgb(12, 68, 124) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; box-shadow: none !important; }
+body.lite-white .modal.bk-look #bcpSearch, body.lite-white .modal.bk-look #bcpFilter, body.lite-wide .modal-backdrop.lite-left .modal.bk-look #bcpSearch, body.lite-wide .modal-backdrop.lite-left .modal.bk-look #bcpFilter { box-sizing: border-box; height: 48px !important; min-height: 48px !important; padding: 0px 10px !important; }
+body.lite-white .modal.bk-look #bcpNums, body.lite-wide .modal-backdrop.lite-left .modal.bk-look #bcpNums { box-sizing: border-box; font-weight: 400; padding: 10px !important; }
+body.lite-white .modal.bk-look .btn-nav-tool, body.lite-wide .modal-backdrop.lite-left .modal.bk-look .btn-nav-tool { text-align: left; }
+body.lite-white .modal.bk-look #cancelBem, body.lite-wide .modal-backdrop.lite-left .modal.bk-look #cancelBem { background: rgb(2, 116, 186) !important; color: rgb(255, 255, 255) !important; border: 0px !important; border-radius: 0px !important; box-shadow: none !important; }
+body.lite-white .modal.bk-look #nextBcp, body.lite-wide .modal-backdrop.lite-left .modal.bk-look #nextBcp { background: rgb(46, 139, 61) !important; color: rgb(255, 255, 255) !important; border: 0px !important; border-radius: 0px !important; box-shadow: none !important; }
+body.lite-white .modal.bk-look .bk-grid, body.lite-wide .modal-backdrop.lite-left .modal.bk-look .bk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+body.lite-white .modal.bk-look .bk-sq, body.lite-wide .modal-backdrop.lite-left .modal.bk-look .bk-sq { flex-direction: column; align-items: center; justify-content: center; gap: 8px; display: flex !important; text-align: center !important; padding: 8px !important; margin: 0px !important; white-space: normal !important; height: auto !important; letter-spacing: 0px !important; text-transform: none !important; }
+body.lite-white .modal.bk-look .bk-grid .bk-sq, body.lite-wide .modal-backdrop.lite-left .modal.bk-look .bk-grid .bk-sq { aspect-ratio: 1 / 1; }
+body.lite-white .modal.bk-look .bk-ic, body.lite-wide .modal-backdrop.lite-left .modal.bk-look .bk-ic { font-size: 40px; line-height: 1; }
+body.lite-white .modal.bk-look .bk-tx b, body.lite-wide .modal-backdrop.lite-left .modal.bk-look .bk-tx b { display: block; font-size: 16px; line-height: 1.25; }
+body.lite-white .modal.bk-look .bk-tx small, body.lite-wide .modal-backdrop.lite-left .modal.bk-look .bk-tx small { display: block; font-size: 12px; font-weight: 400; color: rgb(85, 85, 85); margin-top: 2px; }
+body.lite-white .modal.bk-look #bemEdit, body.lite-wide .modal-backdrop.lite-left .modal.bk-look #bemEdit { flex-direction: row !important; justify-content: flex-start !important; gap: 12px !important; text-align: left !important; padding: 12px !important; border-top-color: rgb(46, 139, 61) !important; color: rgb(31, 94, 41) !important; margin-bottom: 16px !important; }
+body.lite-white .modal.bk-look #bemEdit .bk-ic, body.lite-wide .modal-backdrop.lite-left .modal.bk-look #bemEdit .bk-ic { font-size: 30px; }
+body.lite-white #utilitiesView .sq-grid, body.lite-wide #liteLeft #utilitiesView .sq-grid { display: grid; gap: 6px; margin-bottom: 10px; }
+body.lite-white #utilitiesView .sq-grid.sq4, body.lite-wide #liteLeft #utilitiesView .sq-grid.sq4 { grid-template-columns: repeat(4, minmax(0px, 1fr)); }
+body.lite-white #utilitiesView .sq-grid.sq3, body.lite-wide #liteLeft #utilitiesView .sq-grid.sq3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+body.lite-white #utilitiesView .sq-btn, body.lite-wide #liteLeft #utilitiesView .sq-btn { aspect-ratio: 1 / 1; flex-direction: column; gap: 4px; line-height: 1.1; min-width: 0px; overflow: hidden; width: 100%; display: flex !important; align-items: center !important; justify-content: center !important; padding: 2px !important; margin: 0px !important; text-align: center !important; font-size: 17px !important; font-weight: 400 !important; letter-spacing: 0px !important; text-transform: none !important; white-space: normal !important; height: auto !important; min-height: 0px !important; }
+body.lite-white #utilitiesView .sq-ic, body.lite-wide #liteLeft #utilitiesView .sq-ic { font-size: 24px !important; line-height: 1; }
+body.lite-white #utilitiesView .sq-tx, body.lite-wide #liteLeft #utilitiesView .sq-tx { display: block; overflow-wrap: break-word; max-width: 100%; }
+body.lite-white #utilitiesView .sq3 .sq-ic, body.lite-wide #liteLeft #utilitiesView .sq3 .sq-ic { font-size: 32px !important; }
+body.lite-white #utilitiesView .sq3 .sq-btn, body.lite-wide #liteLeft #utilitiesView .sq3 .sq-btn { font-size: 13px !important; padding: 4px !important; }
+body.lite-white #farmOperationsView .sq-grid, body.lite-wide #liteLeft #farmOperationsView .sq-grid { display: grid; gap: 6px; margin-bottom: 10px; }
+body.lite-white #farmOperationsView .sq-grid.sq4, body.lite-wide #liteLeft #farmOperationsView .sq-grid.sq4 { grid-template-columns: repeat(4, minmax(0px, 1fr)); }
+body.lite-white #farmOperationsView .sq-grid.sq3, body.lite-wide #liteLeft #farmOperationsView .sq-grid.sq3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+body.lite-white #farmOperationsView .sq-btn, body.lite-wide #liteLeft #farmOperationsView .sq-btn { aspect-ratio: 1 / 1; flex-direction: column; gap: 4px; line-height: 1.15; min-width: 0px; overflow: hidden; width: 100%; display: flex !important; align-items: center !important; justify-content: center !important; padding: 2px !important; margin: 0px !important; text-align: center !important; font-size: 17px !important; font-weight: 400 !important; letter-spacing: 0px !important; text-transform: none !important; white-space: normal !important; height: auto !important; min-height: 0px !important; }
+body.lite-white #farmOperationsView .sq-ic, body.lite-wide #liteLeft #farmOperationsView .sq-ic { font-size: 24px !important; line-height: 1; }
+body.lite-white #farmOperationsView .sq-tx, body.lite-wide #liteLeft #farmOperationsView .sq-tx { display: block; overflow-wrap: break-word; max-width: 100%; }
+body.lite-white #farmOperationsView .sq3 .sq-ic, body.lite-wide #liteLeft #farmOperationsView .sq3 .sq-ic { font-size: 32px !important; }
+body.lite-white #farmOperationsView .sq3 .sq-btn, body.lite-wide #liteLeft #farmOperationsView .sq3 .sq-btn { font-size: 13px !important; padding: 4px !important; }
+#liteHeader { max-width: 520px; margin: 0px auto; padding: 22px 28px 0px; box-sizing: border-box; }
+#liteHeader:has(#liteSubtitle[style*="block"]) { padding-bottom: 4px; }
+body.printing-list #liteHeader { display: none !important; }
+#app { max-width: 520px; margin: 0px auto; padding: 16px 14px 40px; }
+html:has(body.lite-wide) { background: rgb(241, 243, 245); }
+body.lite-wide { background: rgb(241, 243, 245); --paper: #FFFFFF; --paper-raised: #EAF3FB; --line: #C5D9EC; --muted: #44627F; }
+body.lite-wide #liteHeader { max-width: none; margin: 0px 0px 0px 388px; padding: 22px 16px 0px; }
+body.lite-wide #liteToMore path, body.lite-wide #liteToMain path { fill: rgb(2, 116, 186) !important; stroke: rgb(2, 116, 186) !important; }
+body.lite-wide #app { max-width: none; margin: 0px; padding: 0px; }
+body.lite-wide #liteLeft { position: fixed; left: 0px; top: 0px; bottom: 0px; width: 385px; box-sizing: border-box; overflow-y: auto; background: rgb(255, 255, 255); border-right: 2px solid rgb(2, 116, 186); padding: 0px 0px 30px; z-index: 5; }
+body.lite-wide #litePane { margin-left: 388px; padding: 16px 16px 40px; box-sizing: border-box; }
+body.lite-wide #liteTiles.more { margin-top: 24px; }
+body.lite-wide .modal-backdrop { left: 388px; align-items: flex-start; background: rgba(0, 0, 0, 0.15); padding: 12px 16px; box-sizing: border-box; overflow-y: auto; }
+body.lite-wide .modal { max-width: none; border: 2px solid rgb(2, 116, 186); border-radius: 0px; max-height: none; margin: 0px auto; }
+body.lite-wide .modal-top-close-btn { color: rgb(2, 116, 186) !important; }
+body.lite-wide #liteMenu { padding: 14px 10px; }
+body.lite-wide #liteLeft #farmOperationsView .sq-btn { font-size: 15px !important; }
+body.lite-wide .modal-backdrop.lite-left .modal.rp-menu #rpSearch { background: rgb(226, 230, 234) !important; color: rgb(12, 68, 124) !important; border-width: 4px 0px 0px !important; border-style: solid none none !important; border-color: rgb(2, 116, 186) currentcolor currentcolor !important; border-image: none !important; border-radius: 0px !important; box-shadow: none !important; }
+body.lite-wide .modal-backdrop.lite-left .modal.rp-menu #rpSearch div + div { color: rgb(85, 85, 85) !important; }
+body.lite-wide.lite-menu-open #liteToMore, body.lite-wide.lite-menu-open #liteToMain { visibility: hidden; }
+body.lite-wide .modal-backdrop.lite-left { left: 0px; right: auto; width: 385px; padding: 12px 10px; background: rgb(255, 255, 255); border-right: 2px solid rgb(2, 116, 186); }
+body.lite-wide .modal-backdrop.lite-left .modal { width: 100%; box-sizing: border-box; border: 0px; padding-left: 4px; padding-right: 4px; }
+body.printing-list #app, body.printing-list .modal-backdrop { display: none !important; }
+body.printing-list #printListOutput { display: block !important; }
+#printListOutput { display: none; }
+:root { --paper: #EFE8D8; --ink: #2B2620; --barn: #6F2E24; --pasture: #455B3D; --tag: #E3A93C; --line: #c9bfa4; --paper-raised: #F7F2E6; --muted: #6b6350; --muted2: #8a8163; --muted3: #a08f6b; }
+#app .view, #app .view * { box-sizing: border-box; }
+.view { padding: 16px 18px 100px; }
+.hidden { display: none !important; }
+.toolbar { display: flex; gap: 8px; margin-bottom: 14px; }
+.btn { font-family: Arial, sans-serif; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; font-size: 13px; border: 2px solid var(--ink); background: var(--tag); color: var(--ink); padding: 10px 16px; border-radius: 10px; cursor: pointer; white-space: nowrap; box-shadow: rgba(43, 38, 32, 0.16) 0px 2px 5px; }
+.btn:active { transform: translateY(1px); box-shadow: rgba(43, 38, 32, 0.16) 0px 1px 2px; }
+.btn[disabled] { opacity: 0.5; cursor: default; }
+.btn-outline { background: rgb(255, 255, 255); border-color: rgb(46, 136, 196); color: var(--ink); }
+.btn-barn { background: rgb(46, 139, 61); color: rgb(255, 255, 255); border-color: rgb(46, 139, 61); }
+.btn-danger { background: rgb(139, 46, 46); color: rgb(255, 255, 255); border-color: rgb(139, 46, 46); }
+.btn-pasture { background: var(--pasture); color: var(--paper); border-color: var(--pasture); }
+.btn-pink { background: rgb(212, 106, 140); color: var(--paper); border-color: rgb(212, 106, 140); }
+.btn-blue { background: rgb(59, 110, 143); color: var(--paper); border-color: rgb(59, 110, 143); }
+.btn-grey { background: var(--muted); color: var(--paper); border-color: var(--muted); }
+.btn-orange { background: rgb(196, 115, 43); color: var(--paper); border-color: rgb(196, 115, 43); }
+.btn-purple { background: rgb(122, 90, 158); color: var(--paper); border-color: rgb(122, 90, 158); }
+.btn-yellow { background: var(--tag); color: var(--ink); border-color: var(--tag); }
+.btn-nav-section { background: rgb(2, 116, 186); color: rgb(255, 255, 255); border-color: rgb(2, 116, 186); text-align: left; display: flex; align-items: center; gap: 10px; }
+.btn-nav-tool { background: rgb(46, 136, 196); color: rgb(255, 255, 255); border-color: rgb(46, 136, 196); text-align: left; display: flex; align-items: center; gap: 10px; white-space: normal; line-height: 1.25; }
+.btn-profile-nav { background: rgb(2, 116, 186); color: rgb(255, 255, 255); border-color: rgb(2, 116, 186); }
+.btn-profile-tool { background: rgb(60, 145, 66); color: rgb(255, 255, 255); border-color: rgb(60, 145, 66); }
+.btn-full { width: 100%; }
+.btn-sm { padding: 7px 12px; font-size: 13px; }
+.status-badge { display: inline-block; background: var(--muted2); color: var(--paper); font-size: 9px; font-family: Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 6px; border-radius: 8px; margin-left: 6px; }
+.empty { text-align: center; padding: 50px 20px; color: var(--muted2); font-family: Arial, sans-serif; font-size: 15px; line-height: 1.6; }
+.back { display: flex; align-items: center; gap: 8px; font-family: Arial, sans-serif; font-size: 13px; letter-spacing: 0.05em; color: var(--paper); text-transform: uppercase; font-weight: 700; background: rgb(60, 145, 66); border: 2px solid rgb(60, 145, 66); border-radius: 10px; box-shadow: rgba(43, 38, 32, 0.16) 0px 2px 5px; padding: 12px 14px; cursor: pointer; width: 100%; margin-bottom: 16px; }
+.back:active { transform: translateY(1px); }
+.detail-num { font-size: 34px; font-weight: 700; font-family: Arial, sans-serif; line-height: 1; }
+.section-label { font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--pasture); font-weight: 700; margin: 20px 0px 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.record { background: var(--paper-raised); border-top-color: ; border-top-style: ; border-top-width: ; border-right-color: ; border-right-style: ; border-right-width: ; border-bottom-color: ; border-bottom-style: ; border-bottom-width: ; border-image-source: ; border-image-slice: ; border-image-width: ; border-image-outset: ; border-image-repeat: ; border-left: 6px solid var(--line); border-radius: 2px; padding: 12px 14px; margin-bottom: 8px; position: relative; }
+.record.note-entry { border-left-color: rgb(59, 110, 143); }
+.record.note-entry .record-date { color: rgb(59, 110, 143); }
+.record-date { font-family: Arial, sans-serif; font-size: 19px; font-weight: 700; color: rgb(12, 68, 124); }
+.record-med { font-size: 19px; font-weight: 700; margin: 3px 0px 2px; }
+.record-reason { font-size: 16px; color: rgb(74, 68, 51); }
+.record-notes { font-family: Arial, sans-serif; font-size: 14px; color: var(--muted); margin-top: 6px; border-top: 1px dashed var(--line); padding-top: 6px; }
+.record-del { position: absolute; top: 10px; right: 10px; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; color: var(--muted3); font-size: 16px; cursor: pointer; padding: 4px; }
+.record-edit { position: absolute; top: 6px; right: 40px; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; color: var(--muted3); font-size: 26px; cursor: pointer; padding: 4px 6px; line-height: 1; }
+#profileView .record { background: rgb(255, 255, 255); padding: 9px 12px; }
+#profileView .record-med { font-size: 19px; }
+#profileView .record-reason { font-size: 19px; }
+#profileView .record-notes { font-size: 19px; }
+#profileView .record.has-tools { padding-right: 84px; }
+.profile-info-row:active, #profileStatusBadge:active { opacity: 0.7; }
+#profileView .section-label { font-size: 22px; letter-spacing: 0.02em; margin: 26px 0px 12px; }
+.modal-backdrop { position: fixed; inset: 0px; background: rgba(43, 38, 32, 0.55); display: flex; align-items: flex-end; justify-content: center; z-index: 50; }
+.modal { box-sizing: border-box; background: var(--paper); width: 100%; max-width: 480px; border-top: 3px solid var(--ink); border-radius: 12px 12px 0px 0px; padding: 20px 18px 28px; max-height: 88vh; overflow-y: auto; }
+.modal-title { font-size: 22px; font-weight: 700; margin: 0px 0px 16px; font-family: Arial, sans-serif; }
+.modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+.modal-actions .btn { flex: 1 1 0%; }
+.vlt-card-acts .btn { flex: 1 1 0%; padding: 11px 6px; font-size: 13px; justify-content: center; text-align: center; }
+.card-head .status-badge { margin-left: 0px; }
+.rc-check { appearance: none; width: 26px; height: 26px; border-radius: 7px; border: 2px solid var(--rc-color); background: rgb(255, 255, 255); flex-shrink: 0; cursor: pointer; position: relative; margin: 0px; }
+.rc-check:checked { background: var(--rc-color); }
+.rc-check:checked::after { content: "✓"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: rgb(255, 255, 255); font-size: 16px; font-weight: 700; line-height: 1; }
+.flag-row { position: relative; height: 42px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1.5px solid rgb(12, 90, 142); border-radius: 8px; background: rgb(12, 90, 142); color: rgb(255, 255, 255); font-family: Arial, sans-serif; font-size: 13px; font-weight: 700; user-select: none; }
+.flag-row > span:not(.flag-txt) { inset: 0px; position: absolute !important; display: block !important; }
+.flag-row .rc-check { position: absolute; inset: 0px; width: 100%; height: 100%; opacity: 0; border-radius: 8px; margin: 0px; cursor: pointer; }
+.flag-row .rc-check:checked::after { display: none; }
+.flag-row:has(.rc-check:checked) { background: rgb(46, 125, 50); border-color: rgb(46, 125, 50); color: rgb(255, 255, 255); }
+.card-panel { width: 112px; flex: 0 0 auto; display: flex; flex-direction: column; gap: 5px; box-sizing: border-box; }
+.card-head { background: rgb(12, 90, 142); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card-tagbox { width: 112px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-family: Arial, sans-serif; font-size: 20px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.card-tagbox.long { font-size: 15px; }
+.card-head .card-tap { margin: 0px; color: rgb(255, 255, 255); font-size: 13px; }
+.card-body { background: rgb(255, 255, 255); padding: 12px; cursor: pointer; display: flex; align-items: stretch; gap: 10px; }
+.card-btns { background: rgb(12, 90, 142); padding: 12px; }
+.card-panel .flag-row { width: 100%; }
+.card-tap { text-align: center; font-family: Arial, sans-serif; font-size: 12px; font-weight: 700; color: rgb(107, 99, 80); margin: 0px 0px 4px; white-space: nowrap; cursor: pointer; }
+.card-reg { height: 32px; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: flex-start; border-radius: 8px; font-family: Arial, sans-serif; font-size: 13px; font-weight: 700; margin-bottom: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0px 8px; }
+.card-reg.long { font-size: 11px; }
+.card-reg.has { background: rgb(46, 125, 50); border: 1.5px solid rgb(46, 125, 50); color: rgb(255, 255, 255); cursor: pointer; }
+.card-reg.none { background: rgb(243, 240, 234); border: 1.5px dashed rgb(154, 143, 124); color: rgb(122, 112, 95); cursor: default; }
+.card-head .card-reg, .card-head .card-reg.has, .card-head .card-reg.none { width: auto; flex: 0 1 auto; min-width: 0px; padding: 0px; background: transparent; color: rgb(255, 255, 255); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 0px; font-size: 20px; font-weight: 700; }
+.card-head .card-reg.long { font-size: 15px; }
+.card-head .card-reg.has { cursor: pointer; }
+.card-head .card-reg.has { box-shadow: rgb(46, 125, 50) 0px 0px 0px 2px inset; cursor: pointer; }
+.card-head .card-reg.none { color: rgb(122, 112, 95); font-weight: 600; }
+.card-info { flex: 1 1 0%; min-width: 0px; display: flex; flex-direction: column; font-family: Arial, sans-serif; font-size: 15px; line-height: 1.25; color: rgb(43, 38, 32); }
+.card-info .ci-row { display: grid; grid-template-columns: 62px 1fr; column-gap: 6px; padding: 5px 7px; border-radius: 6px; background: rgb(255, 255, 255); }
+.card-info .ci-row:nth-child(2n+1) { background: rgb(230, 241, 251); }
+.card-info .ci-t { color: rgb(12, 90, 142); font-weight: 700; }
+.card-info .ci-e { color: rgb(154, 148, 136); }
+.card-info .ci-red { color: rgb(163, 45, 45); font-weight: 700; }
+.card-epd-btn { width: 104px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: rgb(60, 145, 66); color: rgb(255, 255, 255); border: 1.5px solid rgb(60, 145, 66); border-radius: 8px; font-family: Arial, sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin: 8px 0px 4px; }
+#profileView, #profileListView, #cardsList { color: var(--ink); }
+#app #profileView, #app #profileListView, #app .view:has(#cardsList) { padding-left: 4px; padding-right: 4px; }
+#profileStatusBadge::after { content: " ›"; }
+#profileListView .toolbar > * { min-width: 0px; }
+.vlt { position: fixed; inset: 0px; z-index: 80; background: var(--paper); overflow: auto; overscroll-behavior: contain; }
+.vlt-wrap { max-width: 480px; margin: 0px auto; padding: 16px 18px 60px; }
+.vlt-top { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; }
+.vlt-warn { background: rgb(246, 227, 225); border: 2px solid var(--barn); color: var(--barn); border-radius: 10px; padding: 12px 14px; font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 14px; line-height: 1.45; }
+.vlt-note { background: rgb(230, 241, 249); border: 2px solid rgb(46, 136, 196); color: rgb(12, 90, 142); border-radius: 10px; padding: 12px 14px; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 14px; line-height: 1.45; }
+.vlt-msg { font-family: Arial, sans-serif; font-size: 14px; color: var(--barn); min-height: 20px; margin: 6px 0px 10px; }
+.vlt-narrow { max-width: 480px; }
+.vlt-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+.vlt-bar input[type="text"], .vlt-bar input[type="search"] { flex: 1 1 200px; background: rgb(255, 255, 255); }
+.vlt-count { font-family: Arial, sans-serif; font-size: 14px; color: var(--muted); margin: 0px 0px 8px; }
+.vlt-cards { display: flex; flex-direction: column; gap: 12px; }
+.vlt-card { background: rgb(255, 255, 255); border: 2px solid rgb(46, 136, 196); border-radius: 10px; padding: 14px; box-shadow: rgba(43, 38, 32, 0.12) 0px 2px 5px; font-family: Arial, sans-serif; }
+.vlt-card-holder { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(63, 29, 77); margin-bottom: 2px; word-break: break-word; }
+.vlt-card-name { font-size: 19px; font-weight: 700; color: rgb(12, 90, 142); margin-bottom: 10px; word-break: break-word; }
+.vlt-card-rows { border-top: 1px solid var(--line); padding-top: 8px; }
+.vlt-row { display: flex; gap: 10px; padding: 4px 0px; font-size: 15px; line-height: 1.35; }
+.vlt-lbl { flex: 0 0 82px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.vlt-val { flex: 1 1 0%; min-width: 0px; word-break: break-word; white-space: pre-wrap; color: var(--ink); }
+.vlt-val.vlt-pw { font-family: "Courier New", monospace; font-size: 16px; }
+.vlt-card-acts { display: flex; gap: 8px; margin-top: 12px; }
+.vlt-card-acts .btn { flex: 1 1 0%; padding: 11px 6px; font-size: 13px; justify-content: center; text-align: center; }
+.vlt-empty { background: rgb(255, 255, 255); border: 2px solid rgb(46, 136, 196); border-radius: 10px; padding: 18px; font-family: Arial, sans-serif; color: var(--muted); text-align: center; }
+.vlt-toast { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 10px 18px; border-radius: 20px; font-family: Arial, sans-serif; font-size: 13px; z-index: 90; opacity: 0; transition: opacity 0.25s; pointer-events: none; max-width: 85%; text-align: center; }
+.vlt-toast.show { opacity: 1; }
+.vlt-check { display: flex; gap: 10px; align-items: flex-start; font-family: Arial, sans-serif; font-size: 14px; margin: 12px 0px; line-height: 1.4; }
+.vlt-check input { width: auto; margin-top: 3px; flex-shrink: 0; }
+@media print {
+  #vaultOverlay, .vlt-toast { display: none !important; }
+}
+#vaultOverlay { color: rgb(43, 38, 32); font-family: Arial, sans-serif; }
+#vaultOverlay, #vaultOverlay * { box-sizing: border-box; }
+#vaultOverlay .hidden { display: none !important; }
+#vaultOverlay input, #vaultOverlay select, #vaultOverlay textarea { font-family: Arial, sans-serif; background: var(--paper-raised); border: 2px solid var(--ink); color: var(--ink); padding: 10px 12px; font-size: 16px; border-radius: 10px; width: 100%; min-width: 0px; }
+#vaultOverlay input[type="checkbox"] { border-radius: 3px; }
+#vaultOverlay input:focus, #vaultOverlay textarea:focus { outline: 2px solid var(--pasture); outline-offset: 1px; }
+#vaultOverlay .field { margin-bottom: 12px; }
+#vaultOverlay .field label { display: block; font-family: Arial, sans-serif; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+#vaultOverlay .field input[type="text"], #vaultOverlay .field input[type="password"], #vaultOverlay .field input[type="email"] { min-height: 46px; line-height: 1.25; }
+#vaultOverlay .modal-title { font-size: 22px; font-weight: 700; color: rgb(43, 38, 32); font-family: Arial, sans-serif; }
+#vaultOverlay .modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+#vaultOverlay .modal-actions .btn { flex: 1 1 0%; justify-content: center; }
+#liteTiles.more .lite-tile { gap: 6px; min-height: 104px !important; }
+#liteTiles.more .lite-tile span:first-child { font-size: 42px !important; line-height: 1; }
+#liteTiles.more .lite-tile span:last-child { font-size: 16px !important; }
+#vltClose { display: none; }
+</style>
+</head>
+<body>
+<script>
+(function(){
+  var mq = window.matchMedia('screen and (min-width:1100px) and (hover:hover) and (pointer:fine)');
+  function look(){ document.body.classList.toggle('lite-wide', mq.matches); document.body.classList.toggle('lite-white', !mq.matches); }
+  look(); if(mq.addEventListener) mq.addEventListener('change', look);
+})();
+window.Lite = { addStyles: function(){} };
+</script>
+<script src="vault.js?v=1"></script>
+<script>Lite.vault.open();</script>
+</body>
+</html>
